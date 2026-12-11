@@ -109,3 +109,73 @@ body {
   color: #14213d;
 }
 
+/* prossime ore */
+.striscia {
+  white-space: nowrap;
+  overflow-x: auto;
+}
+
+.ora {
+  display: inline-block;
+  width: 12.5%;
+  min-width: 76px;
+  text-align: center;
+}
+
+.pioggia {
+  color: #9fd8ff;
+  font-size: 0.85rem;
+}
+
+/* prossimi giorni */
+.riga-giorno {
+  white-space: nowrap;
+  padding: 6px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.riga-giorno > span {
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.riga-giorno .nome {
+  width: 17%;
+}
+
+.riga-giorno .icona {
+  width: 12%;
+}
+
+.riga-giorno .pioggia {
+  width: 11%;
+}
+
+.riga-giorno .grado {
+  width: 10%;
+  text-align: center;
+}
+
+.riga-giorno .binario {
+  width: 40%;
+}
+
+.binario {
+  height: 6px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.18);
+  overflow: hidden;
+}
+
+.intervallo {
+  display: block;
+  height: 100%;
+  min-width: 6px;
+  border-radius: 6px;
+  background: linear-gradient(90deg, #6ec6ff, #ffd166);
+}
+
+.sole .intervallo {
+  background: #ffd166;
+}
+

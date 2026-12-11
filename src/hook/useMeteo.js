@@ -15,8 +15,10 @@ const scarica = async (tipo, citta, signal) => {
   return risposta.json()
 }
 
-export const useMeteo = (citta) => {
+// conPrevisioni: false per le schede della home, che mostrano solo il meteo di adesso
+export const useMeteo = (citta, conPrevisioni = true) => {
   const [attuale, setAttuale] = useState(null)
+  const [previsioni, setPrevisioni] = useState(null)
   const [errore, setErrore] = useState('')
 
   useEffect(() => {
@@ -24,9 +26,13 @@ export const useMeteo = (citta) => {
 
     const carica = async () => {
       setAttuale(null)
+      setPrevisioni(null)
       setErrore('')
       try {
         const adesso = await scarica('weather', citta, controller.signal)
+        if (conPrevisioni) {
+          setPrevisioni(await scarica('forecast', citta, controller.signal))
+        }
         setAttuale(adesso)
       } catch (err) {
         if (err.name === 'AbortError') return
@@ -38,9 +44,9 @@ export const useMeteo = (citta) => {
     carica()
     // se cambio città prima della risposta, annullo la richiesta fatta prima dall'utente idiota
     return () => controller.abort()
-  }, [citta])
+  }, [citta, conPrevisioni])
 
   const caricamento = !attuale && !errore
 
-  return { attuale, errore, caricamento }
+  return { attuale, previsioni, errore, caricamento }
 }
