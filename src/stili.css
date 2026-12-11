@@ -58,3 +58,54 @@ body {
   text-decoration: none;
 }
 
+
+.ricerca {
+  display: inline-block;
+  vertical-align: middle;
+  width: 60%;
+  text-align: right;
+}
+
+.ricerca .input-group {
+  display: inline-block;
+  max-width: 380px;
+  text-align: left;
+}
+
+.ricerca .form-control {
+  display: inline-block;
+  vertical-align: middle;
+  width: calc(100% - 52px);
+  border-radius: 20px 0 0 20px;
+}
+
+.ricerca .btn {
+  display: inline-block;
+  vertical-align: middle;
+  width: 52px;
+  height: 38px;
+  border-radius: 0 20px 20px 0;
+}
+
+/* i preferiti quando sono tanti si scorrono di lato*/
+.preferiti {
+  white-space: nowrap;
+  overflow-x: auto;
+}
+
+.pillola {
+  display: inline-block;
+  margin-right: 8px;
+  padding: 6px 16px;
+  border-radius: 30px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #fff;
+  text-decoration: none;
+}
+
+.pillola:hover,
+.pillola.active {
+  background: #fff;
+  color: #14213d;
+}
+

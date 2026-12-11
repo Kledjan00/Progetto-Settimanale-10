@@ -1,16 +1,17 @@
-import { Link, Outlet } from 'react-router'
+import { Outlet } from 'react-router'
+import BarraNavigazione from './BarraNavigazione'
+import Preferiti from './Preferiti'
 
-// l'intestazione resta fissa, l'Outlet cambia in base alla rotta
-const Layout = () => (
+// barra e preferiti restano fissi, l'Outlet cambia in base alla rotta
+const Layout = ({ preferiti }) => (
   <>
-    <header className="container-xl py-3">
-      <Link to="/" className="marchio">
-        <img src="/icona.svg" alt="" width="34" height="34" /> Meteo
-      </Link>
-    </header>
-    <main className="container-xl pb-5">
-      <Outlet />
-    </main>
+    <BarraNavigazione />
+    <div className="container-xl pb-5">
+      <Preferiti preferiti={preferiti} />
+      <main>
+        <Outlet />
+      </main>
+    </div>
   </>
 )
 

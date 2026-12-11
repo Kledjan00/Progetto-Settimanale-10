@@ -3,10 +3,11 @@ import Layout from './componenti/Layout'
 import Home from './pagine/Home'
 import Dettaglio from './pagine/Dettaglio'
 import NonTrovata from './pagine/NonTrovata'
+import { PREFERITI_FISSI } from './config'
 
 const App = () => (
   <Routes>
-    <Route element={<Layout />}>
+    <Route element={<Layout preferiti={PREFERITI_FISSI} />}>
       <Route index element={<Home />} />
       <Route path="meteo/:citta" element={<Dettaglio />} />
       <Route path="*" element={<NonTrovata />} />
