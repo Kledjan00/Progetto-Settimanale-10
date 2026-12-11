@@ -1,0 +1,60 @@
+/*Bootstrap il carattere e gli arrotondamenti */
+:root {
+  --bs-body-font-family: 'Outfit', system-ui, sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  color: #fff;
+  background: #14213d;
+}
+
+/* sfondo a tutto schermo dietro la pagina */
+.sfondo {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(#1d3461, #14213d);
+  background-position: center;
+  background-size: cover;
+}
+
+/*il velo scuro per leggere bene il testo sopra le immagini */
+.sfondo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(8, 15, 35, 0.25);
+}
+
+.tenue {
+  opacity: 0.75;
+}
+
+.vetro {
+  background: rgba(10, 20, 45, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 20px;
+  backdrop-filter: blur(10px);
+  padding: 16px;
+  margin-bottom: 12px;
+}
+
+.titolo-scheda {
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+
+/* barra in alto */
+.marchio {
+  display: inline-block;
+  vertical-align: middle;
+  width: 40%;
+  color: #fff;
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+

@@ -1,0 +1,7 @@
+node_modules
+dist
+*.local
+*.log
+
+# la chiave API non va mai caricata su Git
+.env
