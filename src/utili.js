@@ -40,3 +40,16 @@ export const raggruppaGiorni = (lista, fuso) => {
     }
   })
 }
+
+// sceglgo la classe dello sfondo guardando il codice icona
+export const temaMeteo = (meteo) => {
+  const numero = meteo.icon.slice(0, 2)
+
+  if (numero === '11') return 'temporale'
+  if (numero === '09' || numero === '10') return 'pioggia-sfondo'
+  if (numero === '13') return 'neve'
+  if (numero === '50') return 'nebbia'
+  if (meteo.icon.endsWith('n')) return 'notte'
+  if (numero === '01' || numero === '02') return 'sole'
+  return 'nuvole'
+}

@@ -8,7 +8,7 @@ import { PREFERITI_FISSI } from './config'
 const App = () => (
   <Routes>
     <Route element={<Layout preferiti={PREFERITI_FISSI} />}>
-      <Route index element={<Home />} />
+      <Route index element={<Home preferiti={PREFERITI_FISSI} />} />
       <Route path="meteo/:citta" element={<Dettaglio />} />
       <Route path="*" element={<NonTrovata />} />
     </Route>

@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import Scheda from './Scheda'
+import IconaMeteo from './IconaMeteo'
 import { chiaveGiorno, nomeGiorno } from '../utili'
 
 const PrevisioniGiorni = ({ giorni, fuso }) => {
@@ -15,7 +16,9 @@ const PrevisioniGiorni = ({ giorni, fuso }) => {
       {giorni.map((g) => (
         <div key={g.giorno} className="riga-giorno">
           <span className="nome">{g.giorno === oggi ? 'Oggi' : nomeGiorno(g.dt, fuso)}</span>
-          <span className="icona small">{g.meteo.description}</span>
+          <span className="icona">
+            <IconaMeteo meteo={g.meteo} grandezza={34} />
+          </span>
           <span className="pioggia">{Math.round(g.pioggia * 100)}%</span>
           <span className="grado tenue">{Math.round(g.min)}°</span>
           <span className="binario">

@@ -179,3 +179,91 @@ body {
   background: #ffd166;
 }
 
+/* sfondi in base al meteo */
+.sfondo.sole {
+  background: linear-gradient(#2f80ed, #e08e45);
+}
+
+.sfondo.nuvole {
+  background: linear-gradient(#5b6f8c, #2c3a52);
+}
+
+.sfondo.pioggia-sfondo {
+  background: linear-gradient(#3a5068, #18222f);
+}
+
+.sfondo.temporale {
+  background: linear-gradient(#35294f, #12101f);
+}
+
+.sfondo.neve {
+  background: linear-gradient(#7f9bbd, #44597a);
+}
+
+.sfondo.nebbia {
+  background: linear-gradient(#7d858f, #454c57);
+}
+
+.sfondo.notte {
+  background: linear-gradient(#0b1026, #2b3566);
+}
+
+/* meteo di adesso */
+.temperatura {
+  font-size: 4.5rem;
+  font-weight: 300;
+  line-height: 1;
+  margin-bottom: 0;
+}
+
+.descrizione {
+  text-transform: capitalize;
+  margin-bottom: 0;
+}
+
+/* schede delle città nella home */
+.elenco-citta {
+  margin: 0 -6px;
+}
+
+.colonna-citta {
+  display: inline-block;
+  vertical-align: top;
+  width: 25%;
+  padding: 0 6px;
+}
+
+.scheda-citta {
+  display: block;
+  color: #fff;
+  text-align: center;
+  text-decoration: none;
+}
+
+.scheda-citta:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+@media (max-width: 767px) {
+  .colonna-citta {
+    width: 50%;
+  }
+}
+
+/* dettagli extra: 4 per riga, 2 sul telefono */
+.elenco-dettagli {
+  margin: 0 -6px;
+}
+
+.colonna-dettaglio {
+  display: inline-block;
+  vertical-align: top;
+  width: 25%;
+  padding: 0 6px;
+}
+
+@media (max-width: 767px) {
+  .colonna-dettaglio {
+    width: 50%;
+  }
+}
