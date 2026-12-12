@@ -267,3 +267,10 @@ body {
     width: 50%;
   }
 }
+
+/* bordo visibile quando si usa tasto Tab */
+.pillola:focus-visible,
+.scheda-citta:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -2px;
+}

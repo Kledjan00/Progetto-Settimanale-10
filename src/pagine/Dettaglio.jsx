@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { Alert } from 'react-bootstrap'
 import { useParams } from 'react-router'
 import { useMeteo } from '../hook/useMeteo'
@@ -13,6 +14,16 @@ import PulsantePreferito from '../componenti/PulsantePreferito'
 const Dettaglio = ({ preferiti, aggiungi, togli }) => {
   const { citta } = useParams()
   const { attuale, previsioni, errore, caricamento } = useMeteo(citta)
+
+  // lacittà compare anche nel titolo del browser
+  useEffect(() => {
+    if (!attuale) return
+    document.title = `${attuale.name} - Meteo`
+    // quando esco dalla pagina rimetto il titolo di prima
+    return () => {
+      document.title = 'Meteo'
+    }
+  }, [attuale])
 
   // se c'è un errore, l'avviso prende il posto dei dati
   if (errore) return <Alert variant="danger">{errore}</Alert>
