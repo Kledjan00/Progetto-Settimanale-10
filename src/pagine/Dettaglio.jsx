@@ -8,8 +8,9 @@ import PrevisioniOrarie from '../componenti/PrevisioniOrarie'
 import PrevisioniGiorni from '../componenti/PrevisioniGiorni'
 import GraficoTemperatura from '../componenti/GraficoTemperatura'
 import Dettagli from '../componenti/Dettagli'
+import PulsantePreferito from '../componenti/PulsantePreferito'
 
-const Dettaglio = () => {
+const Dettaglio = ({ preferiti, aggiungi, togli }) => {
   const { citta } = useParams()
   const { attuale, previsioni, errore, caricamento } = useMeteo(citta)
 
@@ -25,7 +26,9 @@ const Dettaglio = () => {
   return (
     <div className={tema}>
       <div className={`sfondo ${tema}`} />
-      <MeteoAttuale attuale={attuale} />
+      <MeteoAttuale attuale={attuale}>
+        <PulsantePreferito citta={attuale.name} preferiti={preferiti} aggiungi={aggiungi} togli={togli} />
+      </MeteoAttuale>
       <PrevisioniOrarie lista={lista} fuso={fuso} />
       <GraficoTemperatura lista={lista} fuso={fuso} />
       <PrevisioniGiorni giorni={giorni} fuso={fuso} />
